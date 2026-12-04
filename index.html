@@ -151,6 +151,10 @@
     <div id="draftBox">
       <div class="draft-banner">⚠ 仅草稿，需人工确认 —— 不得直接作为正式审核意见发出</div>
       <pre class="draft" id="draftText"></pre>
+      <p style="margin-top:10px">
+        <button class="primary" id="deliverBtn" style="font-size:12px; padding:6px 16px;">⬆ 送外发 · 导出草稿文件（外部动作 A1）</button>
+        <span class="hint" id="deliverTip"></span>
+      </p>
     </div>
   </section>
 
@@ -386,6 +390,8 @@ function bindRowClick(){
       this.classList.add("active");
       var id = this.getAttribute("data-id");
       var topic = document.getElementById("topicSel").value;
+      lastDraftId = id;   // 供外部动作 A1（deliverBtn）使用
+      document.getElementById("deliverTip").textContent = "";
       document.getElementById("draftText").textContent = draft(id, topic);
       document.getElementById("draftBox").style.display = "block";
       document.getElementById("draftBox").scrollIntoView({behavior:"smooth", block:"nearest"});
@@ -399,6 +405,32 @@ document.getElementById("runBtn").addEventListener("click", function(){
   lastResults = run(topic, isNaN(n) ? 5 : n);   // B1 → B2
   renderTable();
   bindRowClick();
+});
+
+/* ════════════════════════════════════════════════════════════════
+   外部动作工具（唯一保留项，对位《外部动作清单》排名第一）
+   ⚠ 教学实现，全部【待核】；仍无护栏/工单/日志（阶段二 Harness）
+   A1 deliverDraft —— 审核清单送达出口：清单/草稿不可逆地离开本系统。
+       教学版仅做「本地导出草稿文件」，正式对外发出必须人工确认。
+   ════════════════════════════════════════════════════════════════ */
+var lastDraftId = null;
+
+function deliverDraft(contractId, topicText){
+  var txt = draft(contractId, topicText);
+  var blob = new Blob(["\ufeff"+txt], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "审核报告草稿_" + contractId + "_【待人工确认】.txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  return { ok:true, file:a.download };
+}
+
+document.getElementById("deliverBtn").addEventListener("click", function(){
+  if (!lastDraftId) return;
+  var r = deliverDraft(lastDraftId, document.getElementById("topicSel").value); // 外部动作 A1
+  document.getElementById("deliverTip").textContent =
+    "已导出 " + r.file + " —— 送达=不可逆动作，教学版仅本地下载，正式发出必须人工确认【待核】";
 });
 </script>
 </body>

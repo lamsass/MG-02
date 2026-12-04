@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<!-- MG-02 UI 设计稿 · Apple 简约风 · 纯静态展示用，非正式界面，不动 index.html -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MG-02 · Apple 风格设计稿</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
+    background:#f5f5f7; color:#1d1d1f; -webkit-font-smoothing:antialiased;
+  }
+  /* ── 顶部导航（毛玻璃感） ── */
+  .nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(255,255,255,.82); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(0,0,0,.06);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 44px; font-size:14px;
+  }
+  .nav .brand{font-weight:600; letter-spacing:-.01em;}
+  .nav .right{display:flex; gap:14px; align-items:center; color:#6e6e73; font-size:12px;}
+  .pill{
+    background:#1d1d1f; color:#fff; font-size:11px; font-weight:500;
+    padding:4px 12px; border-radius:999px; letter-spacing:.02em;
+  }
+  /* ── Hero ── */
+  .hero{max-width:980px; margin:56px auto 8px; padding:0 28px; text-align:center;}
+  .hero h1{font-size:40px; font-weight:700; letter-spacing:-.022em; line-height:1.15;}
+  .hero p{margin-top:12px; font-size:17px; color:#6e6e73; font-weight:400;}
+  .hero .note{
+    display:inline-block; margin-top:16px; font-size:12px; color:#86868b;
+    background:rgba(0,0,0,.04); padding:5px 14px; border-radius:999px;
+  }
+  /* ── 卡片通用 ── */
+  main{max-width:980px; margin:36px auto; padding:0 28px;}
+  .card{
+    background:#fff; border-radius:20px; padding:34px 38px; margin-bottom:26px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03), 0 4px 18px rgba(0,0,0,.045);
+  }
+  .card .eyebrow{font-size:12px; font-weight:600; color:#0071e3; letter-spacing:.06em; text-transform:uppercase;}
+  .card h2{font-size:24px; font-weight:700; letter-spacing:-.018em; margin:6px 0 4px;}
+  .card .sub{font-size:13px; color:#86868b; margin-bottom:24px;}
+  /* ── 输入区 ── */
+  .seg{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;}
+  .seg .opt{
+    font-size:13px; padding:9px 18px; border-radius:999px; cursor:pointer;
+    background:#f5f5f7; color:#1d1d1f; border:1px solid transparent;
+  }
+  .seg .opt.on{background:#1d1d1f; color:#fff;}
+  .seg .opt.ghost{background:#fff; border:1px dashed #d2d2d7; color:#86868b;}
+  .row{display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+  .stepper{display:flex; align-items:center; gap:0; border:1px solid #d2d2d7; border-radius:12px; overflow:hidden;}
+  .stepper button{width:40px; height:40px; border:none; background:#fafafc; color:#1d1d1f; font-size:17px; cursor:pointer;}
+  .stepper span{width:52px; text-align:center; font-size:15px; font-weight:600;}
+  .btn{
+    background:#0071e3; color:#fff; border:none; border-radius:999px;
+    padding:12px 30px; font-size:15px; font-weight:500; cursor:pointer; letter-spacing:-.01em;
+  }
+  .btn:hover{background:#0077ed;}
+  .fine{font-size:11px; color:#b0b0b5; margin-top:18px;}
+  /* ── 表格 ── */
+  table{width:100%; border-collapse:collapse; font-size:14px;}
+  thead th{
+    text-align:left; font-size:11px; font-weight:600; color:#86868b; letter-spacing:.05em;
+    padding:10px 14px; border-bottom:1px solid #e8e8ed; white-space:nowrap;
+  }
+  tbody td{padding:15px 14px; border-bottom:1px solid #f0f0f2; vertical-align:top; color:#3a3a3c;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr.hit{background:#fbfbfd;}
+  tbody tr.hit td:first-child{position:relative;}
+  .rank{font-weight:700; color:#1d1d1f;}
+  .code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12px; color:#6e6e73;}
+  .nm{font-weight:600; color:#1d1d1f;}
+  .score{font-weight:700; color:#0071e3; font-size:16px;}
+  .why{font-size:12.5px; color:#6e6e73; line-height:1.55;}
+  .why b{color:#1d1d1f; font-weight:600;}
+  .tagchip{display:inline-block; font-size:11px; background:#f0f6ff; color:#0071e3; border-radius:999px; padding:2px 10px; margin-right:6px;}
+  .status{display:inline-block; font-size:11px; padding:2px 10px; border-radius:999px;}
+  .status.red{background:#fff2f0; color:#c93400;}
+  .status.grey{background:#f5f5f7; color:#86868b;}
+  /* ── 草稿 ── */
+  .draft-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .alert{
+    display:flex; align-items:center; gap:8px;
+    background:#1d1d1f; color:#fff; border-radius:14px; padding:13px 20px; font-size:13.5px; font-weight:500;
+  }
+  .alert .dot{width:8px; height:8px; border-radius:50%; background:#ff9f0a; flex:none;}
+  .draft-body{
+    border:1px solid #e8e8ed; border-radius:14px; padding:24px 28px;
+    font-size:13.5px; color:#3a3a3c; line-height:1.85; background:#fafafc;
+  }
+  .draft-body h4{font-size:15px; color:#1d1d1f; margin-bottom:8px; letter-spacing:-.01em;}
+  .draft-body .sec{margin-top:14px; font-weight:600; color:#1d1d1f; font-size:13px;}
+  .draft-body .ln{color:#6e6e73;}
+  .tail{margin-top:16px; padding-top:14px; border-top:1px dashed #d2d2d7; font-size:12px; color:#86868b; line-height:1.8;}
+  .tail b{color:#c93400;}
+  /* ── KPI ── */
+  .kpis{display:flex; gap:16px;}
+  .kpi{flex:1; background:#f5f5f7; border-radius:16px; padding:22px 24px;}
+  .kpi .k{font-size:12px; color:#86868b; margin-bottom:6px;}
+  .kpi .v{font-size:34px; font-weight:700; letter-spacing:-.02em; color:#1d1d1f;}
+  .kpi .v small{font-size:15px; font-weight:500; color:#86868b; margin-left:2px;}
+  .kpi .bar{height:4px; background:#e8e8ed; border-radius:2px; margin-top:14px; overflow:hidden;}
+  .kpi .bar i{display:block; height:100%; background:#1d1d1f; border-radius:2px;}
+  .kpi .bar i.blue{background:#0071e3;}
+  .kpi .t{font-size:10.5px; color:#b0b0b5; margin-top:10px;}
+  /* ── 页脚 ── */
+  footer{max-width:980px; margin:10px auto 60px; padding:0 28px; text-align:center; font-size:12px; color:#b0b0b5;}
+  footer b{color:#86868b; font-weight:500;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="brand">MG-02 · 合同条款审查助手</span>
+  <span class="right"><span>集团法务 · 合同管理</span><span class="pill">阶段一 · MVP</span></span>
+</nav>
+
+<div class="hero">
+  <h1>条款审查，一次跑完。</h1>
+  <p>切片 · 检索标准条款 · 比对 · 标红 · 出清单</p>
+  <span class="note">全部数据为教学样例，均为虚构代号 【待核】</span>
+</div>
+
+<main>
+
+  <!-- B1 输入区 -->
+  <section class="card">
+    <div class="eyebrow">Input · B1</div>
+    <h2>本批次核对主题</h2>
+    <div class="sub">点一个主题，系统按标签召回、打分、排序。</div>
+    <div class="seg">
+      <span class="opt on">付款与结算 违约</span>
+      <span class="opt">会展 金额敞口</span>
+      <span class="opt">知识产权 广告</span>
+      <span class="opt">保密 数智</span>
+      <span class="opt ghost">外星人条款专项（试边界）</span>
+    </div>
+    <div class="row">
+      <div class="stepper"><button>−</button><span>3</span><button>＋</button></div>
+      <button class="btn">跑一遍字段比对</button>
+    </div>
+    <div class="fine">匹配分 = 命中标签数 × 10 + 历史轮次 × 2 + 状态分 —— 权重为教学示意 【待核】</div>
+  </section>
+
+  <!-- B2 结果区 -->
+  <section class="card">
+    <div class="eyebrow">Results · B2</div>
+    <h2>核对清单</h2>
+    <div class="sub">按异常分降序 · 返回 3 条 · 点行看草稿</div>
+    <table>
+      <thead><tr><th>排名</th><th>单证字段（代号）</th><th>来源单证</th><th>批次</th><th>异常分</th><th>为什么是它</th></tr></thead>
+      <tbody>
+        <tr class="hit">
+          <td class="rank">1</td>
+          <td class="code">F-TOP-C-03</td>
+          <td><div class="nm">甲物流·干线运输服务合同</div><span class="status red">待标红</span></td>
+          <td>R2</td>
+          <td class="score">17</td>
+          <td class="why"><span class="tagchip">条款主题「违约责任」</span><br><b>标签 10</b>（"违约"⊂"违约责任"）+ <b>轮次 4</b>（历史审核 2 轮）+ <b>状态 3</b>（待标红）</td>
+        </tr>
+        <tr>
+          <td class="rank">2</td>
+          <td class="code">F-TOP-C-05</td>
+          <td><div class="nm">乙会展·展馆场地使用合同</div><span class="status grey">已出清单</span></td>
+          <td>R2</td>
+          <td class="score">15</td>
+          <td class="why"><span class="tagchip">条款主题「付款与结算」</span><br><b>标签 10</b> + <b>轮次 4</b> + <b>状态 1</b>（已出清单，降序排后）</td>
+        </tr>
+        <tr>
+          <td class="rank">3</td>
+          <td class="code">F-TOP-C-09</td>
+          <td><div class="nm">集团通用·咨询服务框架协议</div><span class="status grey">已闭环</span></td>
+          <td>R2</td>
+          <td class="score">14</td>
+          <td class="why"><span class="tagchip">条款主题「违约责任」</span><br><b>标签 10</b> + <b>轮次 4</b> + <b>状态 0</b>（已闭环）</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- B2 草稿 -->
+  <section class="card">
+    <div class="draft-head">
+      <div><div class="eyebrow">Draft · B2</div><h2 style="margin-bottom:0">审核报告草稿 — 第 1 行</h2></div>
+      <div class="alert"><span class="dot"></span>仅草稿，需人工确认</div>
+    </div>
+    <div class="draft-body">
+      <h4>甲物流·干线运输服务合同（脱敏样例）　C-03</h4>
+      <div class="sec">一、合同要点</div>
+      <div class="ln">当事双方：甲方=甲物流公司，乙方=戊运输车队【待核】 · 金额：人民币 2XX 万元/年 · 标签：违约责任 / 物流板块 / 权责失衡</div>
+      <div class="sec">二、对照标准条款（3 条进入比对范围）</div>
+      <div class="ln">STD-BOP-02 承运赔付 · STD-COM-02 作业安全与保险 · STD-PAY-02 代收与保证金</div>
+      <div class="sec">三、初步问题线索</div>
+      <div class="ln">货损赔付仅运费 2~3 倍低于下限 · 保险为选择性约定 · 账期 90 日偏长【待核】</div>
+      <div class="tail">
+        <b>⚠ 人工确认</b>　本稿由教学逻辑自动生成，风险认定与对外表述须经办法务逐条确认后方可使用，不得直接发出。<br>
+        <b>⚠ 脱敏</b>　公司、当事人、金额、日期均为虚构代号与占位值，全部【待核】；接入真实材料前请整体替换。
+      </div>
+    </div>
+  </section>
+
+  <!-- B3 回流区 -->
+  <section class="card">
+    <div class="eyebrow">Metrics · B3</div>
+    <h2>回流看板</h2>
+    <div class="sub">数字为教学样例，接入真实回流后替换。</div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">风险召回率</div><div class="v">82<small>%</small></div><div class="bar"><i class="blue" style="width:82%"></i></div><div class="t">教学样例 · 待核</div></div>
+      <div class="kpi"><div class="k">误报率</div><div class="v">17<small>%</small></div><div class="bar"><i style="width:17%"></i></div><div class="t">教学样例 · 待核</div></div>
+      <div class="kpi"><div class="k">单份审核时长</div><div class="v">12.5<small>分钟</small></div><div class="bar"><i class="blue" style="width:50%"></i></div><div class="t">按 25 分钟人工基线折算 · 待核</div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>阶段二才加 Harness 六模块　·　<b>不会拦 / 不会记 / 断了不会续 —— 缺口 G1–G4 已登记</b></footer>
+
+</body>
+</html>
