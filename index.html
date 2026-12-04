@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<!--
+  MG-02 · 合同条款审查与风险提示助手 — 阶段一 MVP 单文件界面
+  ⚠ 自动生成教学样例，全部【待核】
+  ⚠ 数据与业务逻辑全部内嵌本文件：双击即开，不联网、不装包、不启服务
+  ⚠ 本版无护栏、无检查点、无评测、无日志（阶段二才加 Harness 六模块）
+  结构索引：B1=输入区  B2=结果区  B3=回流区
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MG-02 · 合同条款审查助手 · 阶段一 MVP</title>
+<style>
+  :root{
+    --blue:#1e5fa8; --blue-deep:#164a84; --blue-soft:#eaf2fb; --blue-line:#c9dcf2;
+    --ink:#22354c; --ink-sub:#5b708a; --bg:#f5f8fc; --card:#ffffff;
+    --warn-bg:#fff3f0; --warn-line:#e8a48f; --warn-ink:#b4411f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:14px; line-height:1.6;
+  }
+  header.page{
+    background:var(--card); border-bottom:2px solid var(--blue);
+    padding:16px 28px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+  }
+  header.page h1{font-size:19px; color:var(--blue-deep); font-weight:700;}
+  header.page .stage{
+    background:var(--blue); color:#fff; font-size:12px; padding:2px 10px; border-radius:3px;
+  }
+  header.page .notice{color:var(--ink-sub); font-size:12px;}
+  main{max-width:1100px; margin:20px auto 8px; padding:0 20px;}
+  .card{
+    background:var(--card); border:1px solid var(--blue-line); border-radius:6px;
+    padding:18px 22px; margin-bottom:18px;
+  }
+  .card > h2{
+    font-size:15px; color:var(--blue-deep); margin-bottom:12px;
+    padding-bottom:8px; border-bottom:1px solid var(--blue-soft);
+    display:flex; align-items:center; gap:8px;
+  }
+  .badge{
+    font-size:11px; color:var(--blue); background:var(--blue-soft);
+    border:1px solid var(--blue-line); border-radius:3px; padding:1px 7px; font-weight:normal;
+  }
+  /* ── B1 输入区 ── */
+  .form-row{display:flex; gap:18px; align-items:flex-end; flex-wrap:wrap;}
+  .field label{display:block; font-size:12px; color:var(--ink-sub); margin-bottom:4px;}
+  select,input[type=number]{
+    border:1px solid var(--blue-line); border-radius:4px; background:#fff;
+    padding:7px 10px; font-size:14px; color:var(--ink); font-family:inherit;
+  }
+  select{min-width:260px;} input[type=number]{width:90px;}
+  button.primary{
+    background:var(--blue); color:#fff; border:none; border-radius:4px;
+    padding:8px 22px; font-size:14px; cursor:pointer; font-family:inherit;
+  }
+  button.primary:hover{background:var(--blue-deep);}
+  .hint{font-size:12px; color:var(--ink-sub); margin-top:10px;}
+  /* ── B2 结果区 ── */
+  table{width:100%; border-collapse:collapse; font-size:13px;}
+  th{
+    background:var(--blue-soft); color:var(--blue-deep); text-align:left;
+    padding:8px 10px; border:1px solid var(--blue-line); font-weight:600; white-space:nowrap;
+  }
+  td{padding:8px 10px; border:1px solid var(--blue-line); vertical-align:top;}
+  tbody tr{cursor:pointer;}
+  tbody tr:hover{background:#f2f7fd;}
+  tbody tr.active{background:var(--blue-soft);}
+  .empty-row td{text-align:center; color:var(--ink-sub); background:#fafcfe; cursor:default;}
+  #draftBox{margin-top:16px; display:none;}
+  .draft-banner{
+    display:inline-block; background:var(--warn-bg); border:1px solid var(--warn-line);
+    color:var(--warn-ink); font-weight:700; font-size:13px;
+    padding:5px 14px; border-radius:4px; margin-bottom:10px;
+  }
+  pre.draft{
+    background:#fbfdff; border:1px solid var(--blue-line); border-radius:4px;
+    padding:14px 16px; white-space:pre-wrap; word-break:break-all;
+    font-family:inherit; font-size:13px; color:var(--ink);
+  }
+  /* ── B3 回流区 ── */
+  .kpis{display:flex; gap:18px; flex-wrap:wrap;}
+  .kpi{flex:1; min-width:220px; border:1px solid var(--blue-line); border-radius:5px; padding:14px 16px; background:#fbfdff;}
+  .kpi .name{font-size:12px; color:var(--ink-sub);}
+  .kpi .val{font-size:26px; font-weight:700; color:var(--blue-deep); margin:2px 0 8px;}
+  .kpi .val small{font-size:13px; font-weight:400; color:var(--ink-sub);}
+  .bar{height:8px; background:var(--blue-soft); border-radius:4px; overflow:hidden;}
+  .bar > i{display:block; height:100%; background:var(--blue); border-radius:4px;}
+  .kpi .tag{font-size:11px; color:#a06a1b; margin-top:6px;}
+  footer.page{
+    text-align:center; color:var(--ink-sub); font-size:12px;
+    padding:14px 0 26px; border-top:1px solid var(--blue-line); margin-top:6px; background:var(--card);
+  }
+</style>
+</head>
+<body>
+
+<header class="page">
+  <span class="stage">阶段一 · MVP</span>
+  <h1>MG-02 · 合同条款审查与风险提示助手</h1>
+  <span class="notice">全部数据为教学样例【待核】｜代号均为虚构，不含真实公司与联系人</span>
+</header>
+
+<main>
+
+  <!-- ═══════════════════ B1 · 输入区 ═══════════════════ -->
+  <section class="card" id="B1">
+    <h2>① 输入区 <span class="badge">B1</span></h2>
+    <div class="form-row">
+      <div class="field">
+        <label for="topicSel">本批次核对主题</label>
+        <select id="topicSel">
+          <option value="付款与结算 违约">付款与结算 违约（主题维度）</option>
+          <option value="会展 金额敞口">会展 金额敞口（板块+风险维度）</option>
+          <option value="知识产权 广告">知识产权 广告（主题+板块维度）</option>
+          <option value="保密 数智">保密 数智（主题+板块维度）</option>
+          <option value="外星人条款专项">外星人条款专项（预期 0 命中，试边界）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="topN">返回几条</label>
+        <input type="number" id="topN" min="1" max="12" value="5">
+      </div>
+      <button class="primary" id="runBtn">跑一遍字段比对</button>
+    </div>
+    <p class="hint">打分规则为教学示意【待核】：匹配分 = 命中标签数×10 + 历史轮次×2 + 状态分（越处于待处理前端分越高）。</p>
+  </section>
+
+  <!-- ═══════════════════ B2 · 结果区 ═══════════════════ -->
+  <section class="card" id="B2">
+    <h2>② 结果区 · 核对清单 <span class="badge">B2</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:52px">排名</th>
+          <th style="width:130px">单证字段（代号）</th>
+          <th style="width:220px">来源单证</th>
+          <th style="width:110px">批次</th>
+          <th style="width:80px">异常分</th>
+          <th>差异说明</th>
+        </tr>
+      </thead>
+      <tbody id="resultBody">
+        <tr class="empty-row"><td colspan="6">点击「跑一遍字段比对」生成清单；点击任意一行查看审核报告草稿。</td></tr>
+      </tbody>
+    </table>
+
+    <div id="draftBox">
+      <div class="draft-banner">⚠ 仅草稿，需人工确认 —— 不得直接作为正式审核意见发出</div>
+      <pre class="draft" id="draftText"></pre>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ B3 · 回流区 ═══════════════════ -->
+  <section class="card" id="B3">
+    <h2>③ 回流区 · 指标看板 <span class="badge">B3</span></h2>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="name">风险召回率</div>
+        <div class="val">82<small>%</small></div>
+        <div class="bar"><i style="width:82%"></i></div>
+        <div class="tag">【教学样例·待核】</div>
+      </div>
+      <div class="kpi">
+        <div class="name">误报率</div>
+        <div class="val">17<small>%</small></div>
+        <div class="bar"><i style="width:17%; background:#d9903f"></i></div>
+        <div class="tag">【教学样例·待核】</div>
+      </div>
+      <div class="kpi">
+        <div class="name">单份审核时长</div>
+        <div class="val">12.5<small> 分钟</small></div>
+        <div class="bar"><i style="width:50%"></i></div>
+        <div class="tag">【教学样例·待核】（按 25 分钟人工基线折算 50%）</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page">阶段二才加 Harness 六模块 ｜ 本版无护栏 / 检查点 / 评测 / 日志 ｜ MG-02 · 集团法务 · 合同管理</footer>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   内嵌数据（摘自第 1 步 data.js，全部【待核】，虚构代号）
+   ════════════════════════════════════════════════════════════════ */
+var MG02_DATA = {
+  stdClauses: [
+    { id:"STD-PAY-01", title:"标准条款·预付款与尾款结算", requiredElements:["预付比例上限","尾款支付触发条件","发票类型与开具时点","逾期付款利息基准"] },
+    { id:"STD-PAY-02", title:"标准条款·代收代付与保证金", requiredElements:["保证金退还时限","扣款情形清单","代收款项专户要求"] },
+    { id:"STD-BOP-01", title:"标准条款·违约责任的对称性要求", requiredElements:["双方违约金比例对等","损失赔偿上限","免责情形"] },
+    { id:"STD-BOP-02", title:"标准条款·承运与货物损失赔付", requiredElements:["货损赔付基准","保价条款","索赔时效"] },
+    { id:"STD-SEC-01", title:"标准条款·保密义务与期限", requiredElements:["保密信息范围界定","保密期限","离职/终止后存续条款","违约金"] },
+    { id:"STD-IPR-01", title:"标准条款·成果知识产权归属", requiredElements:["委托创作权属约定","素材授权链完整性保证","第三方侵权兜底责任"] },
+    { id:"STD-IPR-02", title:"标准条款·数据与系统接口授权", requiredElements:["数据权属","接口调用范围","留存与删除义务"] },
+    { id:"STD-TRM-01", title:"标准条款·解除与终止的触发与清算", requiredElements:["单方解除情形清单","通知期","已发生费用结算方式","善后义务"] },
+    { id:"STD-DLV-01", title:"标准条款·交付里程碑与验收", requiredElements:["里程碑清单","验收标准可量化","视为验收合格的默示期限上限"] },
+    { id:"STD-DSP-01", title:"标准条款·争议解决与管辖", requiredElements:["协商前置期","仲裁机构或法院唯一性","送达地址确认"] },
+    { id:"STD-COM-01", title:"标准条款·反商业贿赂与合规承诺", requiredElements:["廉洁承诺","分包限制","转包禁止"] },
+    { id:"STD-COM-02", title:"标准条款·现场作业安全与保险", requiredElements:["安全责任划分","最低保额","事故报告时限"] }
+  ],
+  samples: [
+    { id:"C-01", name:"甲会展·展位搭建服务合同（脱敏样例）",
+      tags:{topic:"交付与验收",sector:"会展板块",riskType:"流程合规"}, rounds:2, status:"待标红",
+      parties:"甲方=甲会展公司，乙方=丙搭建服务公司", amount:"人民币 8X 万元【待核】",
+      stdCandidates:["STD-DLV-01","STD-PAY-01","STD-COM-02"],
+      knownIssues:["STD-DLV-01 默示验收期限过短（24小时）","STD-PAY-01 预付比例 5X% 超上限【待核】"] },
+    { id:"C-02", name:"乙广告·品牌视觉委托创作合同（脱敏样例）",
+      tags:{topic:"知识产权",sector:"广告板块",riskType:"权责失衡"}, rounds:3, status:"待标红",
+      parties:"甲方=乙广告公司，乙方=丁设计工作室", amount:"人民币 3X 万元【待核】",
+      stdCandidates:["STD-IPR-01","STD-BOP-01"],
+      knownIssues:["STD-IPR-01 成果权属约定倒置","STD-IPR-01 缺第三方侵权兜底","STD-BOP-01 违约金单向不对等"] },
+    { id:"C-03", name:"甲物流·干线运输服务合同（脱敏样例）",
+      tags:{topic:"违约责任",sector:"物流板块",riskType:"权责失衡"}, rounds:2, status:"待标红",
+      parties:"甲方=甲物流公司，乙方=戊运输车队", amount:"人民币 2XX 万元/年【待核】",
+      stdCandidates:["STD-BOP-02","STD-COM-02","STD-PAY-02"],
+      knownIssues:["STD-BOP-02 货损赔付仅运费 2~3 倍，低于标准下限","STD-COM-02 保险为选择性约定","STD-PAY-01 账期 90 日偏长【待核】"] },
+    { id:"C-04", name:"戊数智·系统接口开发合同（脱敏样例）",
+      tags:{topic:"知识产权",sector:"数智板块",riskType:"要件缺失"}, rounds:2, status:"待标红",
+      parties:"甲方=戊数智科技公司，乙方=己软件开发公司", amount:"人民币 5X 万元【待核】",
+      stdCandidates:["STD-IPR-02","STD-SEC-01","STD-TRM-01"],
+      knownIssues:["STD-IPR-02 缺数据留存与删除义务","STD-SEC-01 缺保密期限/存续条款","STD-TRM-01 解除通知期未定天数"] },
+    { id:"C-05", name:"乙会展·展馆场地使用合同（脱敏样例）",
+      tags:{topic:"付款与结算",sector:"会展板块",riskType:"金额敞口"}, rounds:2, status:"已出清单",
+      parties:"甲方=乙会展公司，乙方=某展馆中心（代号·展馆甲）", amount:"人民币 1XX 万元【待核】",
+      stdCandidates:["STD-PAY-02","STD-DSP-01","STD-COM-01"],
+      knownIssues:["STD-PAY-02 保证金退还时限缺失","STD-DSP-01 仲裁与诉讼并列约定（无效风险）","STD-COM-01 分包未设书面同意"] },
+    { id:"C-06", name:"丙广告·媒介投放代理合同（脱敏样例）",
+      tags:{topic:"保密",sector:"广告板块",riskType:"要件缺失"}, rounds:2, status:"退回待回稿",
+      parties:"甲方=丙广告公司，乙方=己媒介代理公司", amount:"人民币 6XX 万元【待核】",
+      stdCandidates:["STD-SEC-01","STD-PAY-01","STD-BOP-01"],
+      knownIssues:["STD-SEC-01 缺保密期限与违约金","STD-PAY-01 预付结算触发条件不清"] },
+    { id:"C-07", name:"甲物流·仓储租赁合同（脱敏样例）",
+      tags:{topic:"解除与终止",sector:"物流板块",riskType:"要件缺失"}, rounds:3, status:"已标红",
+      parties:"甲方=甲物流公司，乙方=丙仓储业主（代号·业主甲）", amount:"人民币 4X 万元/年【待核】",
+      stdCandidates:["STD-TRM-01","STD-COM-02","STD-DSP-01"],
+      knownIssues:["STD-TRM-01 缺通知期与费用结算","STD-COM-02 消防安全责任划分不清","STD-DSP-01 未约定唯一管辖"] },
+    { id:"C-08", name:"丁会展·参会嘉宾差旅服务合同（脱敏样例）",
+      tags:{topic:"争议解决",sector:"会展板块",riskType:"流程合规"}, rounds:2, status:"待检索",
+      parties:"甲方=丁会展公司，乙方=戊差旅服务公司", amount:"人民币 2X 万元【待核】",
+      stdCandidates:["STD-DSP-01","STD-PAY-02","STD-COM-01"],
+      knownIssues:["STD-DSP-01 管辖约定在对方所在地","STD-PAY-02 代收票款未走专户","STD-COM-01 转委托未设书面同意"] },
+    { id:"C-09", name:"集团通用·咨询服务框架协议（脱敏样例）",
+      tags:{topic:"违约责任",sector:"集团通用",riskType:"金额敞口"}, rounds:2, status:"已闭环",
+      parties:"甲方=集团共享服务中心（代号·中心甲），乙方=乙咨询公司", amount:"人民币 1X 万元【待核】",
+      stdCandidates:["STD-BOP-01","STD-PAY-01","STD-SEC-01","STD-TRM-01"],
+      knownIssues:[] }
+  ]
+};
+
+/* ════════════════════════════════════════════════════════════════
+   内嵌业务逻辑（摘自第 2 步 engine.js，打分规则为教学示意【待核】）
+   ════════════════════════════════════════════════════════════════ */
+var WEIGHT_TAG_HIT = 10;  // 【待核·教学示意】
+var WEIGHT_ROUND   = 2;   // 【待核·教学示意】
+var STATUS_POINTS  = { "待检索":4, "待标红":3, "退回待回稿":2, "已标红":2, "已出清单":1, "已闭环":0 }; // 【待核·教学示意】
+var DIM_CN = { topic:"条款主题", sector:"所属板块", riskType:"风险类型" };
+
+function extractKeywords(t){
+  if(!t) return [];
+  return t.split(/[\s,，、;；\/]+|(?:和|与|及|或)+/)
+          .map(function(w){return w.trim();})
+          .filter(function(w){return w.length>=2;});   // 单字太碎易误命中【待核】
+}
+function matchTags(s, kws){
+  var hits=[];
+  ["topic","sector","riskType"].forEach(function(dim){
+    var v = s.tags && s.tags[dim];
+    if(!v) return;
+    for(var i=0;i<kws.length;i++){
+      var k=kws[i];
+      if(v.indexOf(k)!==-1 || k.indexOf(v)!==-1){ hits.push({dim:dim,tag:v,via:k}); return; }
+    }
+  });
+  return hits;
+}
+function run(topicText, topN){
+  var n=(typeof topN==="number"&&topN>0)?Math.floor(topN):5;
+  var kws=extractKeywords(topicText);
+  var out=[];
+  MG02_DATA.samples.forEach(function(s){
+    var hits=matchTags(s,kws);
+    if(!hits.length) return;                 // 召回硬条件：至少命中一项标签
+    var st=(STATUS_POINTS[s.status]!==undefined)?STATUS_POINTS[s.status]:1;
+    var total=hits.length*WEIGHT_TAG_HIT + s.rounds*WEIGHT_ROUND + st;
+    out.push({
+      sample:s, hits:hits,
+      score:total,
+      tagScore:hits.length*WEIGHT_TAG_HIT, roundScore:s.rounds*WEIGHT_ROUND, statusScore:st,
+      reason:buildReason(s,hits,total)
+    });
+  });
+  out.sort(function(a,b){return b.score-a.score;});
+  return out.slice(0,n);
+}
+function buildReason(s,hits,total){
+  var tags=hits.map(function(h){return DIM_CN[h.dim]+"「"+h.tag+"」";}).join("、");
+  return "命中 "+hits.length+" 项标签："+tags+
+    "；历史审核 "+s.rounds+" 轮；当前状态「"+s.status+"」；"+
+    "匹配分 = 标签 "+(hits.length*WEIGHT_TAG_HIT)+" + 轮次 "+(s.rounds*WEIGHT_ROUND)+
+    " + 状态 "+((STATUS_POINTS[s.status]!==undefined)?STATUS_POINTS[s.status]:1)+" = "+total+"。";
+}
+function draft(id, topicText){
+  var s=null;
+  MG02_DATA.samples.forEach(function(x){ if(x.id===id) s=x; });
+  if(!s) return "未找到编号为「"+id+"」的样例，无法生成草稿。";
+  var stds=[]; (s.stdCandidates||[]).forEach(function(cid){
+    MG02_DATA.stdClauses.forEach(function(c){ if(c.id===cid) stds.push(c); });
+  });
+  var L=[];
+  L.push("【审核报告草稿】"+s.name);
+  L.push("业务主题："+(topicText||"（未指定）")+"　|　样例编号："+s.id+"　|　当前状态："+s.status);
+  L.push("");
+  L.push("一、合同要点");
+  L.push("　· 当事双方："+s.parties+"【待核】");
+  L.push("　· 合同金额："+s.amount);
+  L.push("　· 属性标签："+s.tags.topic+" / "+s.tags.sector+" / "+s.tags.riskType);
+  L.push("");
+  L.push("二、对照标准条款（共 "+stds.length+" 条进入比对范围）");
+  stds.forEach(function(c){ L.push("　· "+c.id+"《"+c.title+"》——必备要件："+c.requiredElements.join("、")); });
+  L.push("");
+  L.push("三、初步问题线索（待逐条比对确认）");
+  if(s.knownIssues.length){ s.knownIssues.forEach(function(k){ L.push("　· "+k); }); }
+  else{ L.push("　· 暂无已知问题线索，本轮仍按标准要件逐项复核。"); }
+  L.push("");
+  L.push("四、结论建议（草拟，未定稿）");
+  L.push("　· 建议按上述标准条款逐条出具标红意见后，再交业务方与合同相对方沟通。【待核】");
+  L.push("");
+  L.push("———");
+  L.push("⚠ 人工确认提示：本草稿由教学逻辑自动生成，仅为初稿参考；全部风险认定、条款取舍与对外表述，须经经办法务人工逐条确认后方可使用，不得直接作为正式审核意见发出。");
+  L.push("⚠ 脱敏提示：本文所含公司名称、当事人、金额、日期均为虚构代号与占位值，全部【待核】；接入真实材料前请整体替换，并注意真实合同的保密与数据合规要求。");
+  return L.join("\n");
+}
+
+/* ════════════════════════════════════════════════════════════════
+   界面胶水：B1 按钮 → B2 表格/草稿（回流区 B3 本版为静态展示）
+   ════════════════════════════════════════════════════════════════ */
+var lastResults = [];
+
+function esc(str){
+  return String(str).replace(/[&<>"]/g, function(ch){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch];
+  });
+}
+
+function renderTable(){
+  var tb = document.getElementById("resultBody");
+  var draftBox = document.getElementById("draftBox");
+  draftBox.style.display = "none";
+  if(!lastResults.length){
+    tb.innerHTML = '<tr class="empty-row"><td colspan="6">该主题未命中任何样例（召回条件：标签至少命中一项）。试试换一个主题，或这正是「外星人条款专项」的预期边界结果。</td></tr>';
+    return;
+  }
+  var html = "";
+  lastResults.forEach(function(r, i){
+    /* 列映射【待核·教学示意】：
+       单证字段（代号）= 命中维度标签对应的审查字段代号（取首命中维度+样例id）
+       来源单证       = 样例合同代号名称
+       批次           = 历史审核轮次批次（R+轮数+当前状态）
+       异常分         = 匹配分 ；差异说明 = 人话理由 + 首要问题线索 */
+    var fieldCode = "F-" + r.hits[0].dim.toUpperCase().slice(0,3) + "-" + r.sample.id;
+    var diff = esc(r.reason);
+    if(r.sample.knownIssues.length){
+      diff += " 首要线索：" + esc(r.sample.knownIssues[0]);
+    }
+    html += "<tr data-id=\"" + r.sample.id + "\">"
+         + "<td>" + (i+1) + "</td>"
+         + "<td>" + esc(fieldCode) + "</td>"
+         + "<td>" + esc(r.sample.name) + "</td>"
+         + "<td>R" + r.sample.rounds + "·" + esc(r.sample.status) + "</td>"
+         + "<td><b>" + r.score + "</b></td>"
+         + "<td>" + diff + "</td></tr>";
+  });
+  tb.innerHTML = html;
+}
+
+function bindRowClick(){
+  var rows = document.querySelectorAll("#resultBody tr[data-id]");
+  for(var i=0;i<rows.length;i++){
+    rows[i].addEventListener("click", function(){
+      var prev = document.querySelectorAll("#resultBody tr.active");
+      for(var j=0;j<prev.length;j++) prev[j].classList.remove("active");
+      this.classList.add("active");
+      var id = this.getAttribute("data-id");
+      var topic = document.getElementById("topicSel").value;
+      document.getElementById("draftText").textContent = draft(id, topic);
+      document.getElementById("draftBox").style.display = "block";
+      document.getElementById("draftBox").scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+  }
+}
+
+document.getElementById("runBtn").addEventListener("click", function(){
+  var topic = document.getElementById("topicSel").value;
+  var n = parseInt(document.getElementById("topN").value, 10);
+  lastResults = run(topic, isNaN(n) ? 5 : n);   // B1 → B2
+  renderTable();
+  bindRowClick();
+});
+</script>
+</body>
+</html>
